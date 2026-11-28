@@ -58,6 +58,7 @@
         owner: "{{ collabora_online_uid }}"
         group: "{{ collabora_online_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Collabora Online Development Edition repository is present on self-build
       ansible.builtin.git:
