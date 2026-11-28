@@ -42,6 +42,7 @@
               {{ collabora_online_container_network }}
           register: collabora_online_network_deletion_result
           changed_when: collabora_online_container_network in collabora_online_network_deletion_result.stdout
+          failed_when: collabora_online_network_deletion_result.rc != 0 and 'not found' not in collabora_online_network_deletion_result.stderr
 
     - name: Ensure Collabora Online Development Edition path does not exist
       ansible.builtin.file:
