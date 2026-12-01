@@ -44,7 +44,7 @@ collabora_online_container_image_self_build_repo: "https://github.com/CollaboraO
 collabora_online_container_image_self_build_repo_version: "main" # The repository contains source core for a bunch of components, and it does not publish releases based on "collabora_online_version".
 collabora_online_container_image_self_build_src_files_path: "{{ collabora_online_base_path }}/docker-src"
 collabora_online_container_image_self_build_repo_dockerfile_dir: "{{ collabora_online_container_image_self_build_src_files_path }}/docker/from-packages"
-collabora_online_container_image_self_build_repo_dockerfile: "Dockerfile"
+collabora_online_container_image_self_build_repo_dockerfile: "{{ collabora_online_container_image_self_build_repo_dockerfile_dir }}/Dockerfile"
 
 # The base container network. It will be auto-created by this role if it doesn't exist already.
 collabora_online_container_network: "{{ collabora_online_identifier }}"
