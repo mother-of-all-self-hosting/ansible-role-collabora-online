@@ -123,6 +123,9 @@
     mode: "0644"
   register: collabora_online_systemd_service_result
 
+- name: Determine whether Collabora Online Development Edition container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Collabora Online Development Edition needs a restart
   ansible.builtin.set_fact:
     collabora_online_restart_necessary: >-
@@ -134,4 +137,5 @@
         or collabora_online_network_creation_result_ansible_module.changed | default(false)
         or collabora_online_network_creation_result_command.changed | default(false)
         or collabora_online_systemd_service_result.changed | default(false)
+        or collabora_online_container_stale | bool
       }}
